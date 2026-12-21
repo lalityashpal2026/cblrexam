@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aspire Academy | CBLR F-Card & G-Card Exam Coaching</title>
+  <meta name="description" content="Complete CBLR Regulation 6 (F-Card) & G-Card exam preparation with mock tests, score simulator, live classes, and syllabus tracker." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">AA</span>
+        <span>Aspire <strong>Academy</strong></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#exam-snapshot">2027 Exam</a>
+        <a href="#simulator">Score Simulator</a>
+        <a href="#syllabus">Syllabus</a>
+        <a href="#eligibility">Eligibility</a>
+        <a href="#pricing">Plans</a>
+        <a href="#mock-quiz">Free Mock</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions" id="navActions">
+        <button class="btn btn-outline btn-sm" id="btnOpenLogin">Login</button>
+        <button class="btn btn-primary btn-sm" id="btnOpenSignup">Sign Up</button>
+      </div>
+      <div class="nav-user hidden" id="navUser">
+        <span class="user-greeting" id="userGreeting">Hi, Student</span>
+        <span class="plan-pill" id="userPlanPill">Free</span>
+        <button class="btn btn-outline btn-sm" id="btnLogout">Logout</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="pill-tag">Target: March 2027 CBLR F-Card & G-Card Exam</div>
+        <h1>Crack the <span class="accent">CBLR Exam</span> with Practical Customs Mentorship</h1>
+        <p class="hero-sub">
+          Structured coaching by an active F-Card holder & Customs Broker. Master Customs Act 1962, Tariff, ICEGATE, SWIFT, and Regulation 6(7) with real-world case studies and mock tests.
+        </p>
+        <div class="hero-cta">
+          <a href="#pricing" class="btn btn-primary btn-lg">Explore Courses & Plans</a>
+          <a href="#mock-quiz" class="btn btn-secondary btn-lg">Try Free Mini-Mock</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>150</strong><span>Questions</span></div>
+          <div><strong>450</strong><span>Total Marks</span></div>
+          <div><strong>270</strong><span>Qualifying Score</span></div>
+          <div><strong>+3 / -1</strong><span>Marking Scheme</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Student Dashboard Access</h3>
+        <p>Create your free account to save mock test scores, track syllabus progress, and unlock Pro video modules.</p>
+        <ul class="check-list">
+          <li>Regulation 6(7) Chapter-wise Notes</li>
+          <li>Full-length CBT Mock Tests</li>
+          <li>Live Doubt Clearing & Case Studies</li>
+          <li>Instant Score & Rank Analytics</li>
+        </ul>
+        <button class="btn btn-primary btn-block" id="heroSignupBtn">Create Free Student Account</button>
+        <p class="tiny-note">Already enrolled? <a href="#" id="heroLoginLink">Login here</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2027 Exam Snapshot -->
+  <section id="exam-snapshot" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>CBLR 2027 Exam Snapshot</h2>
+        <p>Everything you need to know about the upcoming Customs Brokers Licensing Examination.</p>
+      </div>
+      <div class="cards-4">
+        <div class="info-card">
+          <span class="card-label">Exam Mode</span>
+          <h3>Computer-Based Test</h3>
+          <p>Objective MCQs conducted across designated centers in India.</p>
+        </div>
+        <div class="info-card">
+          <span class="card-label">Duration</span>
+          <h3>2.5 Hours (150 Mins)</h3>
+          <p>150 multiple-choice questions — average 1 minute per question.</p>
+        </div>
+        <div class="info-card">
+          <span class="card-label">Marking</span>
+          <h3>+3 Correct / -1 Wrong</h3>
+          <p>No negative marking for unattempted questions. Accuracy is key.</p>
+        </div>
+        <div class="info-card">
+          <span class="card-label">Pass Criteria</span>
+          <h3>60% (270 / 450)</h3>
+          <p>Minimum 270 marks required to qualify for the oral interview.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Score Simulator -->
+  <section id="simulator" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Exam Pattern & Score Simulator</h2>
+        <p>Adjust your expected correct and wrong answers to check if you clear the 270/450 cutoff.</p>
+      </div>
+      <div class="simulator-box">
+        <div class="sim-controls">
+          <div class="control-group">
+            <label>Correct Answers: <strong id="valCorrect">100</strong></label>
+            <input type="range" id="rangeCorrect" min="0" max="150" value="100" />
+          </div>
+          <div class="control-group">
+            <label>Wrong Answers: <strong id="valWrong">20</strong></label>
+            <input type="range" id="rangeWrong" min="0" max="150" value="20" />
+          </div>
+          <div class="sim-meta">
+            <span>Unattempted: <strong id="valSkipped">30</strong> / 150</span>
+            <span>Accuracy: <strong id="valAccuracy">83.3%</strong></span>
+          </div>
+        </div>
+        <div class="sim-result" id="simResultBox">
+          <div class="score-label">Estimated Score</div>
+          <div class="score-big"><span id="valScore">280</span> <small>/ 450</small></div>
+          <div class="score-status pass" id="simStatus">QUALIFIED (Above 270 Cutoff)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coaching Programs & Subscription Plans -->
+  <section id="pricing" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Coaching Programs & Subscriptions</h2>
+        <p>Choose a plan that fits your exam target. Instant activation upon payment.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="plan-name">Starter (Free)</div>
+          <div class="plan-price">₹0 <span>/ forever</span></div>
+          <ul class="check-list">
+            <li>Syllabus Explorer & Eligibility Checker</li>
+            <li>Mini-Mock Quiz (5 Questions)</li>
+            <li>Exam Pattern & Score Simulator</li>
+            <li>Basic Study Roadmap PDF</li>
+          </ul>
+          <button class="btn btn-outline btn-block" data-plan="Free" data-amount="0">Get Started Free</button>
+        </div>
+
+        <div class="price-card featured">
+          <div class="popular-badge">Most Popular</div>
+          <div class="plan-name">F-Card Pro Batch</div>
+          <div class="plan-price">₹4,999 <span>/ 6 months</span></div>
+          <ul class="check-list">
+            <li>Complete Regulation 6(7) Video Lectures</li>
+            <li>15 Full-Length CBT Mock Tests (+3/-1)</li>
+            <li>Chapter-wise Bare Act Summaries</li>
+            <li>Live Doubt Sessions & WhatsApp Group</li>
+          </ul>
+          <button class="btn btn-primary btn-block btn-subscribe" data-plan="F-Card Pro" data-amount="4999">Subscribe — ₹4,999</button>
+        </div>
+
+        <div class="price-card">
+          <div class="plan-name">G-Card Fast-Track</div>
+          <div class="plan-price">₹2,499 <span>/ 3 months</span></div>
+          <ul class="check-list">
+            <li>Customs Act, Tariff & ICEGATE Essentials</li>
+            <li>8 G-Card Specific Mock Tests</li>
+            <li>Practical Import/Export Documentation</li>
+            <li>Interview Preparation Guide</li>
+          </ul>
+          <button class="btn btn-outline btn-block btn-subscribe" data-plan="G-Card Fast-Track" data-amount="2499">Subscribe — ₹2,499</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Syllabus Explorer -->
+  <section id="syllabus" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Regulation 6(7) Syllabus Explorer</h2>
+        <p>Filter key topics covered in the CBLR F-Card written examination.</p>
+      </div>
+      <div class="tabs" id="syllabusTabs">
+        <button class="tab active" data-cat="all">All Topics</button>
+        <button class="tab" data-cat="act">Customs Act & Rules</button>
+        <button class="tab" data-cat="tariff">Tariff & Valuation</button>
+        <button class="tab" data-cat="ops">ICEGATE & Compliance</button>
+      </div>
+      <div class="syllabus-grid" id="syllabusGrid">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Eligibility Checker -->
+  <section id="eligibility" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Regulation 5 Eligibility Checker</h2>
+        <p>Check if you meet the educational and experience requirements for the F-Card exam.</p>
+      </div>
+      <div class="elig-card">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="eligDegree">Highest Qualification</label>
+            <select id="eligDegree">
+              <option value="grad">Graduate / B.Tech / B.Com / B.Sc</option>
+              <option value="mba">MBA / Masters Degree / CA / ICWA</option>
+              <option value="gcard">G-Card Holder (3+ yrs experience)</option>
+              <option value="12th">12th Pass / Diploma</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="eligExp">Customs / Logistics Experience (Years)</label>
+            <input type="number" id="eligExp" min="0" max="40" value="3" />
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btnCheckElig">Check Eligibility</button>
+        <div class="elig-result hidden" id="eligResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Mini-Mock Quiz -->
+  <section id="mock-quiz" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Free CBLR Mini-Mock Quiz</h2>
+        <p>Test your knowledge with 5 exam-level questions (+3 / -1 marking).</p>
+      </div>
+      <div class="quiz-box" id="quizBox">
+        <div id="quizContent"></div>
+        <div class="quiz-actions">
+          <button class="btn btn-primary" id="btnSubmitQuiz">Submit & See Explanations</button>
+          <button class="btn btn-outline hidden" id="btnResetQuiz">Retake Quiz</button>
+        </div>
+        <div class="quiz-score hidden" id="quizScoreBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q">Is student login required to attempt the free mock quiz?</button>
+          <div class="faq-a">No, you can try the 5-question mini-mock freely. Creating an account lets you track progress and access paid full-length mock tests.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How does the payment and subscription activation work?</button>
+          <div class="faq-a">Once logged in, click any Subscribe button to open the checkout modal. In production, this connects to Razorpay/Stripe to verify payment and unlock your Pro badge automatically.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What is the passing score for the CBLR F-Card exam?</button>
+          <div class="faq-a">You need 60% marks (270 out of 450) in the written examination to qualify for the oral examination.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Counselling Form -->
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Book a Free Counselling Call</h2>
+        <p>Have questions about eligibility, batch timings, or F-Card vs G-Card? Drop your details.</p>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cName">Full Name</label>
+            <input type="text" id="cName" required placeholder="e.g., Rahul Sharma" />
+          </div>
+          <div class="form-group">
+            <label for="cPhone">WhatsApp / Phone Number</label>
+            <input type="tel" id="cPhone" required placeholder="+91 98XXXXXXXX" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="cMsg">Your Query</label>
+          <textarea id="cMsg" rows="3" placeholder="Ask about March 2027 batch, eligibility, etc."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Request Callback</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Aspire Academy (cblrexam.com). All rights reserved.</p>
+      <p>Built for CBLR F-Card & G-Card Aspirants</p>
+    </div>
+  </footer>
+
+  <!-- Auth Modal (Login / Sign Up) -->
+  <div class="modal-overlay hidden" id="authModal">
+    <div class="modal">
+      <button class="modal-close" id="closeAuthModal">×</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin">Login</button>
+        <button class="auth-tab" id="tabSignup">Sign Up</button>
+      </div>
+
+      <form id="loginForm">
+        <h3>Welcome Back</h3>
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="student@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" required placeholder="Enter password" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Login to Dashboard</button>
+      </form>
+
+      <form id="signupForm" class="hidden">
+        <h3>Create Student Account</h3>
+        <div class="form-group">
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" required placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" required placeholder="student@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="signupPass">Create Password</label>
+          <input type="password" id="signupPass" required minlength="6" placeholder="Min. 6 characters" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign Up Free</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payment / Subscription Checkout Modal -->
+  <div class="modal-overlay hidden" id="payModal">
+    <div class="modal">
+      <button class="modal-close" id="closePayModal">×</button>
+      <h3>Complete Your Subscription</h3>
+      <div class="checkout-summary">
+        <p>Plan: <strong id="payPlanName">F-Card Pro</strong></p>
+        <p>Amount: <strong id="payPlanAmount">₹4,999</strong></p>
+        <p class="tiny-note">Note: Demo checkout mode. Connect Razorpay Key ID in <code>app.js</code> for live payments.</p>
+      </div>
+      <div class="form-group">
+        <label for="payMethod">Payment Method</label>
+        <select id="payMethod">
+          <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+          <option value="Card">Credit / Debit Card</option>
+          <option value="NetBanking">Net Banking</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-block" id="btnConfirmPay">Pay & Activate Subscription</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
